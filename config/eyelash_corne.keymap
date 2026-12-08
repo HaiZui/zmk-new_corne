@@ -60,23 +60,14 @@
             mods = <(MOD_LCTL|MOD_LALT)>;
         };
 
-        kt_on: kt_on {
-            compatible = "zmk,behavior-key-toggle";
-            #binding-cells = <1>;
-            toggle-mode = "on";
-        };
-
-        kt_off: kt_off {
-            compatible = "zmk,behavior-key-toggle";
-            #binding-cells = <1>;
-            toggle-mode = "off";
-        };
-
-        // kt_on keeps Alt pressed only once so it stays held across repeated Tabs
+        // Layer 4 makes further Tabs plain, so Alt is pressed only once
         alt_tab: alt_tab {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&macro_tap &kt_on LALT &kp TAB>;
+            bindings
+                = <&macro_press &kp LALT &mo 4>
+                , <&macro_tap &kp TAB>
+                ;
         };
 
         alt_release_layer: alt_release_layer {
@@ -88,7 +79,7 @@
                 = <&macro_param_1to1 &macro_press &mo MACRO_PLACEHOLDER>
                 , <&macro_pause_for_release>
                 , <&macro_param_1to1 &macro_release &mo MACRO_PLACEHOLDER>
-                , <&macro_tap &kt_off LALT>
+                , <&macro_release &mo 4 &kp LALT>
                 ;
         };
 
@@ -166,6 +157,16 @@
             >;
 
             sensor-bindings = <&scroll_encoder>;
+        };
+
+        alt_tab_layer {
+            display-name = "ALT_TAB";
+            bindings = <
+&trans    &trans  &trans  &trans  &trans  &trans                    &trans                    &trans  &trans  &trans  &trans  &trans  &trans
+&kp TAB   &trans  &trans  &trans  &trans  &trans          &trans    &trans    &trans          &trans  &trans  &trans  &trans  &trans  &trans
+&trans    &trans  &trans  &trans  &trans  &trans  &trans            &trans                    &trans  &trans  &trans  &trans  &trans  &trans
+                          &trans  &trans  &trans                                              &trans  &trans  &trans
+            >;
         };
     };
 };
