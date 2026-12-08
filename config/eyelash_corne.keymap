@@ -59,6 +59,46 @@
             bindings = <&kp BACKSPACE>, <&kp LC(LA(DEL))>;
             mods = <(MOD_LCTL|MOD_LALT)>;
         };
+
+        kt_on: kt_on {
+            compatible = "zmk,behavior-key-toggle";
+            #binding-cells = <1>;
+            toggle-mode = "on";
+        };
+
+        kt_off: kt_off {
+            compatible = "zmk,behavior-key-toggle";
+            #binding-cells = <1>;
+            toggle-mode = "off";
+        };
+
+        // kt_on keeps Alt pressed only once so it stays held across repeated Tabs
+        alt_tab: alt_tab {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap &kt_on LALT &kp TAB>;
+        };
+
+        alt_release_layer: alt_release_layer {
+            compatible = "zmk,behavior-macro-one-param";
+            #binding-cells = <1>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings
+                = <&macro_param_1to1 &macro_press &mo MACRO_PLACEHOLDER>
+                , <&macro_pause_for_release>
+                , <&macro_param_1to1 &macro_release &mo MACRO_PLACEHOLDER>
+                , <&macro_tap &kt_off LALT>
+                ;
+        };
+
+        lt_alt: lt_alt {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <200>;
+            bindings = <&alt_release_layer>, <&kp>;
+        };
     };
 
     rgb_encoder: rgb_encoder {
@@ -86,7 +126,7 @@
 &kp ESC     &kp Q  &kp W     &kp E       &kp R            &kp T                               &kp UP                &kp Y                       &kp U  &kp I      &kp O    &kp P     &kp ENTER
 &kp TAB     &kp A  &kp S     &kp D       &kp F            &kp G                     &kp LEFT  &kp ENTER  &kp RIGHT  &kp H                       &kp J  &kp K      &kp L    &kp SEMI  &kp SQT
 &kp LCTRL   &kp Z  &kp X     &kp C       &kp V            &kp B        &kp C_MUTE             &kp DOWN              &kp N                       &kp M  &kp COMMA  &kp DOT  &kp FSLH  &mo 3
-                             &lt 1 LALT    &td0           &kp SPACE                                                     &backspace_to_delete        &mo 2  &kp RALT
+                             &lt_alt 1 LALT    &td0           &kp SPACE                                                     &backspace_to_delete        &mo 2  &kp RALT
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOLUME_UP C_VOLUME_DOWN>;
@@ -96,7 +136,7 @@
             display-name = "NUMBER";
             bindings = <
 &trans  &trans           &kp LS(N8)         &kp LS(N9)        &kp LS(N0)        &kp LS(MINUS)                                   &mmv MOVE_UP                        &kp KP_PLUS         &kp N7           &kp N8           &kp N9           &grace_macro        &trans
-&kp TAB  &kp LEFT_BRACKET &kp RA(N8)         &kp RA(N9)        &kp LS(N6)        &kp RA(N2)                      &mmv MOVE_LEFT  &mkp LCLK       &mmv MOVE_RIGHT     &kp KP_MINUS        &kp N4           &kp N5           &kp N6           &kp BACKSLASH       &kp PIPE
+&alt_tab  &kp LEFT_BRACKET &kp RA(N8)         &kp RA(N9)        &kp LS(N6)        &kp RA(N2)                      &mmv MOVE_LEFT  &mkp LCLK       &mmv MOVE_RIGHT     &kp KP_MINUS        &kp N4           &kp N5           &kp N6           &kp BACKSLASH       &kp PIPE
 &trans  &kp RA(NUBS)     &kp RA(N7)         &kp RA(N0)        &kp NUBS          &kp LS(NUBS)      &kp C_MUTE                    &mmv MOVE_DOWN                      &trans              &kp N1           &kp N2           &kp N3           &grave_macro        &tilde_macro
                                             &kp LGUI          &trans            &trans                                                                              &kp DEL             &trans           &kp N0
             >;
