@@ -43,9 +43,9 @@ layers:
   - {t: ., s: '>'}
   - {t: /, s: '?'}
   - Fn
-  - $$mdi:apple-keyboard-option$$
+  - {t: '$$mdi:apple-keyboard-option$$', h: NUMBER}
   - '&td0'
-  - {t: '$$mdi:keyboard-space$$', h: NUMBER}
+  - $$mdi:keyboard-space$$
   - {t: '$$mdi:backspace$$', s: 'Ctl+Alt+$$mdi:backspace-reverse-outline$$'}
   - ARROW
   - $$mdi:apple-keyboard-option$$
@@ -63,7 +63,7 @@ layers:
   - {t: '9', s: (}
   - '&grace_macro'
   - {t: '$$mdi:transfer$$', type: trans}
-  - {t: '$$mdi:transfer$$', type: trans}
+  - $$mdi:keyboard-tab$$
   - {t: '[', s: '{'}
   - {t: AltGr+8, s: AltGr+*}
   - {t: AltGr+9, s: AltGr+(}
@@ -92,9 +92,9 @@ layers:
   - {t: '3', s: '#'}
   - '&grave_macro'
   - '&tilde_macro'
-  - LGUI
+  - {t: LGUI, type: held}
   - {t: '$$mdi:transfer$$', type: trans}
-  - {type: held}
+  - {t: '$$mdi:transfer$$', type: trans}
   - $$mdi:backspace-reverse-outline$$
   - {t: '$$mdi:transfer$$', type: trans}
   - {t: '0', s: )}
